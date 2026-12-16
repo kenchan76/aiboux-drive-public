@@ -1,0 +1,988 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>AIBOUX Drive | 操作プレビュー</title>
+<style>
+:root{--bg:#eef5f1;--panel:#fff;--ink:#102f2a;--muted:#4a625a;--line:#d5e5db;--brand:#0b6250;--deep:#123f37;--mint:#c9f4dc;--amber:#835018;--soft:#fff5e6;--r:20px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;font-size:16px;line-height:1.5}
+button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #087c67;outline-offset:3px}.shell{max-width:840px;margin:auto;padding:26px 22px}.top{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;display:grid;place-items:center;background:var(--deep);border-radius:12px}.title{font-size:26px;font-weight:750;letter-spacing:-.04em;line-height:1.1}.badge{display:inline-flex;align-items:center;background:var(--mint);border-radius:99px;font-size:12px;padding:4px 10px;font-weight:650;white-space:nowrap}.top .badge{margin-left:auto}.hint{font-size:13px;color:var(--muted);margin:12px 0 18px}.rail{display:flex;gap:3px;padding:4px;border:1px solid var(--line);border-radius:14px;background:#e3eee8;margin-bottom:22px}.tab{flex:1;min-height:44px;border:0;border-radius:10px;background:none;color:var(--deep);font-weight:650}.tab[aria-selected=true]{background:white;box-shadow:0 1px 3px #27463519}[hidden]{display:none!important}.lead{background:var(--deep);color:white;border-radius:var(--r);padding:clamp(19px,4vw,28px);display:flex;align-items:center;min-height:148px;gap:14px;position:relative;overflow:hidden}.lead>div:first-child{flex:1}.overline{font-size:13px;font-weight:680;color:#c9f4dc}.lead h1{font-size:clamp(24px,5vw,36px);line-height:1.13;margin:7px 0 6px;letter-spacing:-.035em}.lead p{font-size:14px;margin:0;color:#dbeee7}.curve{width:min(28%,140px);height:auto;opacity:.72}.button{background:var(--brand);color:white;border:1px solid var(--brand);font-weight:700;border-radius:12px;min-height:44px;padding:8px 14px}.light{background:white;color:var(--brand);border-color:var(--line);font-weight:650}.headerline{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:17px 0 10px}.headerline h2,.box h2{margin:0;font-size:18px}.empty{color:var(--muted);font-size:14px;padding:15px;margin:0}.list{background:white;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}.row{width:100%;display:flex;align-items:center;gap:10px;background:white;border:0;border-bottom:1px solid var(--line);text-align:left;padding:13px 14px}.row:last-child{border-bottom:0}.row:hover{background:#f4fbf7}.row .info{min-width:0}.row .info strong,.row .info span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row .info span{color:var(--muted);font-size:13px}.km{margin-left:auto;white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}.chev{font-size:20px;color:var(--muted)}.key{border-radius:8px;background:var(--mint);color:var(--deep);padding:4px 8px;font-size:12px;font-weight:650;white-space:nowrap}.key.pending{background:var(--soft);color:var(--amber)}.key.commute,.key.personal{background:#e8efe9;color:#39574a}.box{background:white;border:1px solid var(--line);padding:17px;border-radius:var(--r);margin-bottom:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.col{display:grid;gap:4px;min-width:0}.col>span{font-size:13px;font-weight:630;color:var(--muted)}.col input,.col select{width:100%;min-width:0;min-height:44px;background:#f8fcf9;border:1px solid #bfd5c8;border-radius:10px;padding:8px;color:var(--ink)}.sum{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;font-size:14px;color:var(--muted)}.sum strong{margin-left:auto;font-size:24px;font-variant-numeric:tabular-nums;color:var(--ink)}.primarybar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.panel-text{font-size:13px;color:var(--muted);margin:4px 0 0}.mode-info{margin:12px 0 3px;color:var(--brand)}.rolldays{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}.rolldays label{display:flex;align-items:center;font-size:13px;gap:4px;padding:6px 8px;background:#edf6f0;border-radius:8px}.rolldays input{width:17px;height:17px;accent-color:var(--brand)}.notice{margin:12px 0 4px;font-size:14px;color:var(--muted);min-height:1.3em}.danger{color:#921f24}.dialog{max-width:min(480px,calc(100% - 28px));width:100%;border:none;padding:19px;border-radius:20px;color:var(--ink);box-shadow:0 14px 55px #123f3752}.dialog::backdrop{background:#102f2a80}.dialog h2{margin:0}.dialog .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}.sample-route{margin:11px 0;border-radius:13px;background:#eaf7f0;color:#1d715d;width:100%;height:110px}.foot{margin:18px 0 0;font-size:12px;color:var(--muted)}@media(max-width:520px){.shell{padding:16px 13px}.title{font-size:23px}.legend-long{display:none}.row{padding:12px 10px;gap:6px}.key{padding:3px 5px}.box{padding:13px}.lead{padding:16px}.col input,.col select{padding:6px}}
+
+.title{white-space:nowrap}.top .badge{padding:4px 7px;font-size:11px}
+.calendar-box{padding:10px 13px 11px;margin-top:12px}.monthnav{display:flex;align-items:center;gap:8px;justify-content:space-between}.monthnav button{display:grid;place-items:center;width:44px;min-width:44px;min-height:44px;padding:0;font-size:23px;line-height:1}.monthnav strong{font-weight:740;font-size:17px;flex:1;text-align:center;white-space:nowrap}
+.calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin-top:5px}.calgrid .weekday{font-size:12px;font-weight:650;color:var(--muted);text-align:center;padding:5px 0}.calgrid .day{display:grid;place-items:center;align-content:center;gap:2px;min-width:0;min-height:44px;padding:0;border:0;background:transparent;color:var(--ink);border-radius:8px;font-weight:530;font-variant-numeric:tabular-nums}.calgrid .day:hover{background:#e5f3eb}.calgrid .day[aria-pressed=true]{background:var(--brand);color:#fff;font-weight:740}.dot{width:4px;height:4px;background:currentColor;border-radius:50%;visibility:hidden}.day[data-has="true"] .dot{visibility:visible}
+.daytot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:7px 0 0;padding:10px 2px 1px;border-top:1px solid var(--line)}.daytot .km{font-size:20px}.history-note{font-size:12px;color:var(--muted);display:block}.history-heading{margin-top:13px}.share-actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:350px){.title{font-size:21px}.top{gap:8px}.top .badge{padding:4px 6px}.calendar-box{padding-left:7px;padding-right:7px}}
+@media(max-width:520px){
+.lead{min-height:112px}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto 9px;align-items:center;row-gap:3px;column-gap:7px}
+.row>.info{display:contents}
+.row .info strong{grid-column:2;grid-row:1}
+.row>.key{grid-column:1;grid-row:1}
+.row>.km{grid-column:3;grid-row:1}
+.row>.chev{grid-column:4;grid-row:1}
+.row .info .route{grid-column:1/-1;grid-row:2;white-space:normal;overflow-wrap:anywhere}
+.row .info span:not(.route){grid-column:1/-1;grid-row:3}
+}
+
+/* Native iOS-inspired grouped surfaces, semantic tokens and system appearance. */
+:root{
+  color-scheme:light;--bg:#f2f7ff;--panel:#fff;--ink:#162238;--muted:#465674;--line:#dbe6f6;
+  --brand:#0060c8;--onbrand:#fff;--deep:#144174;--mint:#e4f0ff;--soft:#fff1dc;
+  --amber:#684713;--nav:#fafafd;--tabline:#c8c8d0;--control:#f6f6fa;--chip:#ededf2;
+  --gridline:#d8e3f2;--business:#1665e1;--personal:#c22494;--commute:#069964;--pending:#7c8fab;
+}
+:root[data-appearance="dark"]{
+ color-scheme:dark;--bg:#101b30;--panel:#192941;--ink:#f5f9ff;--muted:#c5d7ef;--line:#344763;
+ --brand:#70b2ff;--onbrand:#07152a;--deep:#e3f0ff;--mint:#274669;--soft:#3f2d14;
+ --amber:#ffd396;--nav:#17263c;--tabline:#3e5371;--control:#273a55;--chip:#2d405d;
+ --gridline:#3c506b;--business:#367fff;--personal:#de3bbb;--commute:#08b779;--pending:#8096b6;
+}
+@media(prefers-color-scheme:dark){:root:not([data-appearance]){color-scheme:dark;--bg:#101b30;--panel:#192941;--ink:#f5f9ff;--muted:#c5d7ef;--line:#344763;
+ --brand:#70b2ff;--onbrand:#07152a;--deep:#e3f0ff;--mint:#274669;--soft:#3f2d14;--amber:#ffd396;--nav:#17263c;--tabline:#3e5371;--control:#273a55;
+ --chip:#2d405d;--gridline:#3c506b;--business:#367fff;--personal:#de3bbb;--commute:#08b779;--pending:#8096b6;}}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;line-height:1.45;background:var(--bg);color:var(--ink)}
+.shell{max-width:752px;padding:16px 16px calc(94px + env(safe-area-inset-bottom));}
+.top{gap:8px;align-items:center}.top .logo{width:30px;height:30px;border-radius:8px;background:#113c66}.top .logo svg{width:23px;height:23px}
+.top .title{font-size:14px;letter-spacing:-.02em;line-height:1.3}
+.top .badge{background:var(--chip);color:var(--muted);font-size:11px;border-radius:6px}
+.hint{font-size:12px;margin:7px 0 13px}.page-title{font-size:2.05rem;line-height:1.08;letter-spacing:-.035em;margin:9px 0 13px;font-weight:760}
+.rail{position:fixed;z-index:10;left:50%;transform:translateX(-50%);bottom:0;width:min(100%,752px);margin:0;padding:5px 0 calc(7px + env(safe-area-inset-bottom));background:var(--nav);border:0;border-top:1px solid var(--tabline);border-radius:0;gap:0}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);min-height:48px;border-radius:0;font-size:.77rem;font-weight:620}
+.tab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.tab[aria-selected=true]{background:transparent;color:var(--brand);box-shadow:none}
+.box,.list,.lead{background:var(--panel);border-color:var(--line);border-radius:13px}
+.box{padding:13px;margin-bottom:12px}.box h2,.headerline h2{font-size:1.04rem;letter-spacing:-.022em}
+.lead{padding:10px 12px;min-height:64px;color:var(--ink);margin-bottom:12px;border:1px solid var(--line);gap:10px}
+.lead h2{font-size:1rem;line-height:1.25;margin:1px 0;font-weight:670;letter-spacing:-.02em}
+.lead p{font-size:.77rem;margin:3px 0;color:var(--muted)}.record-icon{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:var(--mint);color:var(--brand);font-size:1.17rem}
+.lead>div:first-child{flex:none}.overline{display:none}
+.button{background:var(--brand);color:var(--onbrand);border-color:var(--brand);border-radius:9px;min-height:44px}
+.button.light{background:var(--panel);color:var(--brand);border-color:var(--line)}
+.col input,.col select{background:var(--control);border:1px solid var(--line);color:var(--ink);font-size:1rem}
+.row{background:var(--panel);color:var(--ink)}.row:hover{background:var(--control)}
+.key{background:var(--mint);color:var(--deep)}.key.personal,.key.commute{background:var(--chip);color:var(--muted)}
+.calgrid .day:hover,.rolldays label{background:var(--control)}.calgrid .day[aria-pressed=true]{background:var(--brand);color:var(--onbrand)}
+.dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:15px}
+.dialog::backdrop{background:#08091177}.sample-route{background:var(--mint);color:var(--brand)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+.dashboard-heading{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.metric{font-size:2.25rem;font-weight:760;letter-spacing:-.05em;line-height:1.17;font-variant-numeric:tabular-nums;margin:2px 0}
+.metric-unit{font-size:1rem;font-weight:635;color:var(--muted);letter-spacing:0}
+.metric-label{font-size:.84rem;color:var(--muted);font-weight:630;line-height:1.3}
+.month-total{margin-top:3px;text-align:right;line-height:1.3;min-width:92px;font-size:.78rem;color:var(--muted)}
+.month-total strong{display:block;color:var(--ink);font-size:.91rem;font-variant-numeric:tabular-nums;margin-top:2px}
+.weekplot{height:138px;position:relative;margin:9px 0 5px;display:grid;grid-template-columns:1fr 41px;gap:0;color:var(--muted)}
+.week-chart-area{position:relative;height:138px;min-width:0}
+.chart-grid{position:absolute;inset:6px 0 23px;background:repeating-linear-gradient(to top,var(--gridline) 0 1px,transparent 1px 50%);border-top:1px solid var(--gridline);pointer-events:none}
+.weekset{height:100%;display:flex;position:relative;gap:4px}
+.week{--week-height:0%;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0;min-height:44px;flex:1;padding:0;border:0;border-radius:7px;color:var(--muted);background:transparent}
+.week[aria-pressed=true]{background:var(--mint);color:var(--brand);font-weight:710}.week:hover{background:var(--control)}
+.week .track{width:min(58%,26px);height:calc(100% - 28px);display:flex;align-items:flex-end}
+.week .stack{display:flex;flex-direction:column-reverse;overflow:hidden;border-radius:5px 5px 2px 2px;height:var(--week-height);width:100%;min-height:0}
+.week .mark{height:22px;padding-top:2px;font-size:.72rem;line-height:1.45;white-space:nowrap}
+.segment{width:100%;min-height:0}.business{--band:var(--business);--band-label:#1258c5}.personal{--band:var(--personal);--band-label:#a82979}.commute{--band:var(--commute);--band-label:#08765e}.pending{--band:var(--pending);--band-label:#5c6678}
+.segment,.legend-dot{background:var(--band)}
+.axistext{display:flex;flex-direction:column;justify-content:space-between;font-variant-numeric:tabular-nums;font-size:.67rem;line-height:1.1;padding:0 0 17px 6px;white-space:nowrap}
+.legend-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px}
+.legend{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.77rem;min-width:0;white-space:nowrap}
+.legend-dot{height:7px;width:7px;border-radius:2px;flex:none}.selected-period{margin:0 0 7px;color:var(--muted);font-size:.77rem}
+.dashboard .panel-text{margin-top:8px}.foot{margin:12px 0 0}
+@media(max-width:360px){.shell{padding-left:12px;padding-right:12px}.metric{font-size:2rem}.legend{white-space:normal}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Keep OS fonts, consistent numeric widths, and a stronger original road mark. */
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif}
+.top .logo{width:34px;height:34px;flex:none;background:none;border-radius:9px;overflow:hidden}.top .logo svg{width:100%;height:100%;display:block}
+.top .title{font-size:.94rem;font-weight:665;letter-spacing:-.018em}.page-title{font-weight:725;letter-spacing:-.026em}
+.metric{letter-spacing:-.028em;font-weight:730;font-variant-numeric:tabular-nums lining-nums}
+.km,.sum strong,.month-total strong,.axistext,.calgrid .day{font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum"}
+.breakdown-label{margin:8px 0 5px;font-size:.75rem;font-weight:660;color:var(--ink)}
+:root{--b-hi:#52b6ff;--p-hi:#f871d2;--c-hi:#48eeb0;--u-hi:#c3d1e5;--focus-start:#e4f1ff;--focus-end:#f6faff;--chart-separator:#ffffff91}
+:root[data-appearance="dark"]{--b-hi:#85d4ff;--p-hi:#ff92e1;--c-hi:#78ffd0;--u-hi:#cddef6;--focus-start:#223f67;--focus-end:#1c3458;--chart-separator:#1b2e4980}
+@media(prefers-color-scheme:dark){:root:not([data-appearance]){--b-hi:#85d4ff;--p-hi:#ff92e1;--c-hi:#78ffd0;--u-hi:#cddef6;--focus-start:#223f67;--focus-end:#1c3458;--chart-separator:#1b2e4980}}
+.business{--band-hi:var(--b-hi)}.personal{--band-hi:var(--p-hi)}.commute{--band-hi:var(--c-hi)}.pending{--band-hi:var(--u-hi)}
+.segment,.legend-dot{background-image:linear-gradient(to top,var(--band),var(--band-hi))}
+.segment{box-shadow:inset 0 1px var(--chart-separator)}
+.legend-dot{height:8px;width:8px}
+.key.business,.key.personal,.key.commute,.key.pending{background:color-mix(in srgb,var(--band) 12%,var(--panel));color:var(--band-label);border:1px solid color-mix(in srgb,var(--band) 24%,var(--panel))}
+:root[data-appearance="dark"] .key{color:var(--band-hi)}
+@media(prefers-color-scheme:dark){:root:not([data-appearance]) .key{color:var(--band-hi)}}
+.week[aria-pressed=true]{background:linear-gradient(180deg,var(--focus-start),var(--focus-end));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--brand) 32%,transparent)}
+.week[aria-pressed=true] .mark{text-decoration:underline;text-underline-offset:3px}
+.sample-route path:first-child{stroke:var(--gridline)}.sample-route path:nth-child(2){stroke:var(--brand)}
+.sample-route circle{fill:var(--panel);stroke:var(--brand)}
+@media(prefers-reduced-motion:reduce){.week .stack,.week,.day{transition:none!important;animation:none!important}}
+
+.calendar-tools{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 3px}
+.calendar-ring-legend{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:.76rem}
+.calendar-ring-legend::before{content:"";width:11px;height:11px;border:1.5px solid var(--commute);border-radius:50%}
+.calendar-today{min-height:44px;min-width:50px;padding:0 5px;background:none;border:0;color:var(--brand);font-size:.86rem;font-weight:700;border-radius:6px}
+.calendar-today:hover{background:var(--control)}
+.calgrid .day{min-height:46px;gap:0;font-size:.94rem}
+.daynum{padding:0;display:grid;place-items:center;width:27px;height:27px;border:1.4px solid transparent;border-radius:50%;line-height:1}
+.day[data-has="true"] .daynum{border-color:var(--commute)}
+.day[aria-pressed="true"][data-has="true"] .daynum{border-color:currentColor}
+.day[aria-current="date"]:not([aria-pressed="true"]){color:var(--brand);font-weight:750}
+.day-caption{height:11px;font-size:.61rem;font-weight:730;line-height:1}
+.settle-head,.settle-row,.rate-intro{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.settle-head h2{line-height:1.25;margin:0}
+.settle-action{min-height:44px;padding:0 2px;border:0;background:none;color:var(--brand);font-size:.86rem;font-weight:680;flex:none;border-radius:5px}
+.settle-action.subtle{color:var(--muted)}
+.settle-row{padding:8px 0;border-top:1px solid var(--line);font-size:.91rem}
+.settle-row small{display:block;color:var(--muted);font-size:.78rem;line-height:1.45}
+.settle-money{font-variant-numeric:tabular-nums;font-size:1.1rem;flex:none}
+.settle-money[data-unset="true"]{font-size:.8rem;color:var(--muted);font-weight:650}
+.settle-note,.rate-intro{font-size:.77rem;color:var(--muted);margin:0}
+.settle-note{margin:4px 0 0}
+.rate-intro[hidden]{display:none}
+.row.trip-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto 10px;column-gap:8px;row-gap:6px;padding:12px 10px;text-align:left;align-items:center}
+.trip-row .endpoints{display:grid;gap:6px;grid-column:1/-1;grid-row:1;white-space:normal;min-width:0}
+.trip-row .endpoint{display:grid;grid-template-columns:38px minmax(0,1fr);column-gap:5px;row-gap:1px;align-items:baseline;min-width:0}
+.endpoint-label{color:var(--muted);font-size:.73rem;white-space:nowrap}
+.endpoint-place{font-weight:660;font-size:.94rem;overflow-wrap:anywhere}
+.endpoint-address{grid-column:2;color:var(--muted);font-size:.76rem;overflow-wrap:anywhere}
+.trip-row>.info{display:contents}
+.trip-row>.info strong{font-size:.82rem;grid-column:2;grid-row:2}
+.trip-row>.key{grid-column:1;grid-row:2}
+.trip-row>.km{grid-column:3;grid-row:2}
+.trip-row>.chev{grid-column:4;grid-row:2}
+.trip-row .info span:not(.route){grid-column:1/-1;grid-row:auto}
+.col textarea{font:inherit;color:var(--ink);background:var(--control);border:1px solid var(--line);border-radius:7px;padding:6px 9px;width:100%;resize:vertical}
+/* Reflow enlarged text without cutting labels or the calendar's day numbers. */
+.top .title{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.top .badge{flex:none}
+.weekplot{grid-template-columns:minmax(0,1fr) minmax(41px,auto)}
+.axistext{width:max-content;min-width:41px}
+.daynum{width:min(100%,max(27px,1.4em));height:auto;aspect-ratio:1}
+.day-caption{height:auto;min-height:1.1em}
+@media(max-width:360px){.weekset{gap:3px}.week .mark{white-space:normal;overflow-wrap:anywhere}}
+.lock-option{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:650}
+.lock-option input{width:19px;height:19px;accent-color:var(--brand)}
+.lock-button{margin-top:9px}.lock-log{margin-top:8px}.lock-log .row{justify-content:space-between}
+.lock-detail{padding:9px 11px;border-radius:8px;background:var(--soft);color:var(--amber);font-size:.91rem;margin:7px 0}
+.dialog .actions{flex-wrap:wrap}.dialog .actions .danger{margin-right:auto;color:#ad2d32}.dialog #lockDialogText{font-size:.98rem}
+</style></head>
+<body><div class="shell">
+<header class="top"><div class="logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 1024 1024" width="1024" height="1024">
+<title>AIBOUX Drive — road D icon</title>
+<desc>The letter D is drawn as a single curving road, with a start node and a directional end.</desc>
+<defs>
+ <linearGradient id="ground" x1="80" y1="64" x2="935" y2="995" gradientUnits="userSpaceOnUse">
+  <stop stop-color="#101d9e"/><stop offset=".49" stop-color="#0751cc"/><stop offset="1" stop-color="#152565"/>
+ </linearGradient>
+ <radialGradient id="sky" cx="835" cy="55" r="800" gradientUnits="userSpaceOnUse" gradientTransform="matrix(1.1 0 0 .73 -85 0)">
+  <stop stop-color="#4fd9fa" stop-opacity=".76"/><stop offset=".53" stop-color="#268afa" stop-opacity=".36"/><stop offset="1" stop-color="#268afa" stop-opacity="0"/>
+ </radialGradient>
+ <linearGradient id="roadLight" x1="340" y1="270" x2="710" y2="765" gradientUnits="userSpaceOnUse">
+  <stop stop-color="#fff"/><stop offset=".56" stop-color="#effbff"/><stop offset="1" stop-color="#b8dcff"/>
+ </linearGradient>
+ <linearGradient id="endpoint" x1="290" y1="678" x2="480" y2="752" gradientUnits="userSpaceOnUse">
+  <stop stop-color="#95f0ff"/><stop offset="1" stop-color="#60ceff"/>
+ </linearGradient>
+</defs>
+<path fill="url(#ground)" d="M0 0h1024v1024H0z"/><path fill="url(#sky)" d="M0 0h1024v1024H0z"/>
+<path id="road-d" d="M304 713V335q0-55 55-55h150c128 0 232 99 232 224S638 728 509 728h-61" fill="none" stroke="url(#roadLight)" stroke-width="105" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M304 655V336q0-55 55-55h150c128 0 232 99 232 224S638 728 509 728h-16" fill="none" stroke="#1c58ae" stroke-opacity=".64" stroke-width="9" stroke-dasharray="19 22" stroke-linecap="round"/>
+<circle cx="304" cy="713" r="34" fill="url(#endpoint)" stroke="#184c9c" stroke-width="7"/>
+<circle cx="304" cy="713" r="11" fill="#184c9c"/>
+<path d="M424 728l52-31-10 31 10 31z" fill="#1a4a9e" stroke="#1a4a9e" stroke-width="6" stroke-linejoin="round"/>
+</svg></div><div class="title">AIBOUX Drive</div><span class="badge">操作プレビュー</span></header>
+<p class="hint">この画面は架空の走行データで試せます。位置情報を取得せず、データは外部に送りません。</p>
+
+<h1 class="page-title" id="pageTitle">走行</h1>
+<nav class="rail" role="tablist" aria-label="画面切り替え">
+<button class="tab" id="tab-home" aria-controls="home" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17v2M19 17v2M3 11l2.1-5.2A1.5 1.5 0 0 1 6.5 5h11a1.5 1.5 0 0 1 1.4.8L21 11M3 11h18v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM6 14h2m8 0h2"/></svg>走行</button>
+<button class="tab" id="tab-report" aria-controls="report" role="tab" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 11h6m-6 4h6m-6 3h4"/></svg>精算</button>
+<button class="tab" id="tab-settings" aria-controls="settings" role="tab" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.4 3.1 3.1-1 .8 3.1 3.1 1.2-1.2 2.9 1.1 3-3 1.1-.9 3.2-3-1-1.4 2.6-1.4-2.6-3 1-.9-3.2-3-1.1 1.1-3L3.5 9.4l3.1-1.2.8-3.1 3.1 1z"/><circle cx="12" cy="12" r="3"/></svg>設定</button>
+</nav>
+<section class="pane" role="tabpanel" aria-labelledby="tab-home" id="home">
+  <div class="box dashboard">
+      <div class="dashboard-heading">
+        <div><div class="metric-label" id="metricLabel">12月15日の走行距離</div><div class="metric" aria-live="polite" aria-atomic="true"><span id="metricValue">42.30</span> <span class="metric-unit">km</span></div></div>
+        <div class="month-total"><span id="sumMonth">12月の合計</span><strong id="monthKm">0 km</strong></div>
+      </div>
+      <div class="weekplot" id="weekPlot" role="group" aria-label="週ごとの走行距離を区分別に積み上げたグラフ（キロメートル）">
+        <div class="week-chart-area"><div class="chart-grid" aria-hidden="true"></div><div class="weekset" id="weekSet"></div></div>
+        <div class="axistext" id="weekAxis" aria-hidden="true"></div>
+      </div>
+      <p class="selected-period" id="weekHelp">週別・業務／私用／通勤／未分類</p>
+      <p class="breakdown-label" id="breakdownTitle">選んだ日の内訳</p>
+      <div class="legend-grid" id="bandLegend" aria-label="選んだ日の区分ごとの距離"></div>
+  </div>
+  <section class="box settlement" aria-labelledby="homeSettleHeading">
+<div class="settle-head"><h2 id="homeSettleHeading">走行精算の見込</h2><button class="settle-action" id="promptRate">単価を設定</button></div>
+<p id="rateIntro" class="rate-intro"><span>1kmあたり何円？</span> <button class="settle-action subtle" id="rateLater">あとで</button></p>
+<div class="settle-row"><div><strong id="dailyCostLabel">今日の精算</strong><small id="dailyBusiness"></small></div><strong class="settle-money" id="dailyAmount">単価未設定</strong></div>
+<div class="settle-row"><div><strong>締め期間の合計</strong><small id="homeCostDates"></small><small id="monthBusiness"></small></div><strong class="settle-money" id="monthlyAmount">単価未設定</strong></div>
+<p class="settle-note">業務走行のみ。見込には現在の単価を使用します。</p>
+</section>
+  <div class="lead"><div class="record-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.7"/><path fill="currentColor" stroke="none" d="m8 12.8 8.6-5-3.4 8.8-1.6-3.3z"/></svg></div><div><h2 id="modeHeading">自動記録はオフ</h2><p id="modeSub">試作では実際の位置を取得しません。</p></div></div>
+  <div class="box calendar-box">
+    <div class="monthnav"><button class="button light" id="prevHome" aria-label="前の月">‹</button><strong id="homeMonth">2026年12月</strong><button class="button light" id="nextHome" aria-label="次の月">›</button></div>
+    <div class="calendar-tools"><span class="calendar-ring-legend" aria-hidden="true">記録あり</span><button class="calendar-today" id="goToday">今日へ</button></div>
+    <div class="calgrid" id="cal" role="group" aria-label="走行カレンダー"></div>
+    <div class="daytot" role="status" aria-atomic="true"><div><strong id="dayLabel">12月15日</strong><span class="history-note" id="dayCount"></span></div><strong class="km" id="dayKm">0.00 km</strong></div>
+  </div>
+  <div class="headerline history-heading"><h2>この日の走行</h2><button class="button light" id="pending" aria-pressed="false">未分類</button></div><div class="list" id="list"></div>
+</section>
+<section class="pane" role="tabpanel" aria-labelledby="tab-report" id="report" hidden>
+
+  <div class="box"><h2>対象期間（日本時間）</h2><div class="grid">
+    <label class="col"><span>集計方法</span><select id="range" aria-label="集計方法"><option value="month">締め月</option><option value="custom">期間指定</option></select></label>
+  </div>
+  <div class="monthnav" id="reportMonthControls"><button class="button light" id="prevReport" aria-label="精算の前月">‹</button><strong id="reportMonth">2026年12月</strong><button class="button light" id="nextReport" aria-label="精算の翌月">›</button></div>
+  <div class="grid" id="reportCustom" hidden>
+    <label class="col"><span>開始日</span><input type="date" id="from" aria-label="開始日" value="2026-12-01"></label>
+    <label class="col"><span>終了日</span><input type="date" id="to" aria-label="終了日" value="2026-12-31"></label>
+  </div><p class="panel-text" id="reportDates">出発日を日本時間で集計します。</p><p id="closingNote" class="panel-text"></p></div>
+  <div class="box"><h2>走行精算</h2><div class="sum"><span id="count">0件</span><span id="meters"></span><strong id="amount">0 円</strong></div>
+    <div class="primarybar"><span class="panel-text">業務のみ。入力した地名は含め、GPS座標は含めません。</span><div class="share-actions"><button class="button" id="export">Excelを保存</button><button class="button light" id="share">共有・メール</button></div></div>
+    <p class="notice" id="reportNotice" aria-live="polite"></p>
+  </div>
+  <div class="box" id="lockCard"><h2>記録のロック</h2><p class="panel-text" id="lockState" aria-live="polite"></p>
+  <button class="button light lock-button" id="lockToggle" hidden>この期間をロック</button></div>
+</section>
+<section class="pane" role="tabpanel" aria-labelledby="tab-settings" id="settings" hidden>
+  <div class="box"><h2>自動記録</h2><div class="grid">
+    <label class="col"><span>記録モード</span><select id="mode" aria-label="記録モード"><option value="off">オフ</option><option value="hours">勤務時間のみ</option><option value="allDay">時間制限なし</option></select></label>
+  </div>
+  <div id="window" hidden><div class="grid">
+    <label class="col"><span>開始</span><input type="time" id="start" aria-label="開始" value="09:00"></label>
+    <label class="col"><span>終了</span><input type="time" id="end" aria-label="終了" value="18:00"></label>
+  </div><div class="rolldays" id="days"></div></div>
+  <p class="mode-info" id="modeInfo" aria-live="polite"></p><p class="panel-text">勤務時間外の位置は保存しません。手動記録は時間帯にかかわらず使えます。</p></div>
+  <div class="box"><h2>表示</h2><div class="grid"><label class="col"><span>外観</span><select id="appearance" aria-label="外観"><option value="system">デバイスに合わせる</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label></div></div>
+  <div class="box"><h2>経費精算</h2><div class="grid">
+    <label class="col"><span>走行単価（円/km）</span><input id="rate" aria-label="走行単価（円/km）" type="text" inputmode="decimal" placeholder="例：20" aria-describedby="rate-msg"></label>
+    <label class="col"><span>締め日</span><select id="closeDay" aria-label="締め日"><option value="0">月末</option><option value="1">1日</option><option value="2">2日</option><option value="3">3日</option><option value="4">4日</option><option value="5">5日</option><option value="6">6日</option><option value="7">7日</option><option value="8">8日</option><option value="9">9日</option><option value="10">10日</option><option value="11">11日</option><option value="12">12日</option><option value="13">13日</option><option value="14">14日</option><option value="15">15日</option><option value="16">16日</option><option value="17">17日</option><option value="18">18日</option><option value="19">19日</option><option value="20">20日</option><option value="21">21日</option><option value="22">22日</option><option value="23">23日</option><option value="24">24日</option><option value="25">25日</option><option value="26">26日</option><option value="27">27日</option><option value="28">28日</option><option value="29">29日</option><option value="30">30日</option><option value="31">31日</option></select></label>
+    <label class="col"><span>1円未満の端数</span><select id="round" aria-label="1円未満の端数"><option value="nearest">四捨五入</option><option value="down">切り捨て</option><option value="up">切り上げ</option></select></label>
+  </div><p class="panel-text" id="rate-msg">出力時の単価で1走行ずつ計算し、合計します。</p></div>
+  <div class="box">
+   <h2>記録のロック</h2>
+   <label class="lock-option"><input type="checkbox" id="lockReminder" aria-label="締め日後にロックを案内">締め日後にロックを案内</label>
+   <p class="panel-text">初期設定はオフです。確認なしで記録をロックしません。</p>
+   <button type="button" class="button light lock-button" id="simulateOpen" hidden>締め日後の画面を試す</button>
+   <p class="panel-text" id="reminderResult" aria-live="polite"></p>
+   <div class="lock-log" id="lockHistory" aria-label="ロック・解除の履歴" hidden></div>
+  </div>
+</section>
+<p class="foot">試作の走行編集はこの画面だけに反映します。単価設定はこのブラウザに保存します。</p>
+</div>
+<dialog class="dialog" id="rateSetup" aria-labelledby="rateSetupTitle">
+<h2 id="rateSetupTitle">1kmあたり何円？</h2>
+<p class="panel-text">会社の規定の金額を入力してください。</p>
+<label class="col"><span>円/km</span><input id="rateDraft" aria-label="1kmあたりの単価（円）" inputmode="decimal" maxlength="12" placeholder="例：20"></label>
+<p class="panel-text" id="rateSetupHint" aria-live="polite"></p>
+<div class="actions"><button class="button light" type="button" id="rateCancel">閉じる</button><button class="button" type="button" id="rateSave" disabled>単価を保存</button></div>
+</dialog>
+<dialog class="dialog" id="editor" aria-labelledby="editorTitle"><h2 id="editorTitle">走行の詳細</h2><p id="detailDate" class="panel-text"></p><p class="lock-detail" id="detailLock" hidden>この走行はロック中です。閲覧はできますが編集・削除できません。</p>
+<svg class="sample-route" viewBox="0 0 400 110" role="img" aria-label="架空のルート図"><path d="M0 33h400M50 0v110m62-110v110m100-110v110m89-110v110M0 76h400" fill="none" stroke="#c6e6d7" stroke-width="2"/><path d="M60 76h59q14 0 14-13v-8q0-12 11-12h88q20 0 30-9l44-20" fill="none" stroke="#1d715d" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="76" r="6" fill="#fff" stroke="#1d715d" stroke-width="3"/><circle cx="306" cy="14" r="6" fill="#1d715d" stroke="#fff" stroke-width="2"/></svg>
+<div class="grid"><label class="col"><span>分類</span><select id="detailCategory" aria-label="分類"><option value="pending">未分類</option><option value="business">業務</option><option value="commute">通勤</option><option value="personal">私用</option></select></label><label class="col"><span>車両（任意）</span><input id="detailCar" aria-label="車両（任意）" maxlength="80"></label></div>
+<div class="grid">
+<label class="col"><span>出発地（任意）</span><input id="detailOrigin" aria-label="出発地（任意）" maxlength="100"></label>
+<label class="col"><span>出発の住所（端末内のみ）</span><textarea id="detailOriginAddress" aria-label="出発の住所（端末内のみ）" rows="2" maxlength="150"></textarea></label>
+<label class="col"><span>到着地（任意）</span><input id="detailDestination" aria-label="到着地（任意）" maxlength="100"></label>
+<label class="col"><span>到着の住所（端末内のみ）</span><textarea id="detailDestinationAddress" aria-label="到着の住所（端末内のみ）" rows="2" maxlength="150"></textarea></label></div>
+<p class="panel-text">業務の地名はExcelに出ます。住所欄は出力しません。</p>
+<label class="col"><span>訪問先・用件</span><input id="detailPurpose" aria-label="訪問先・用件" maxlength="300"></label>
+<div class="actions"><button class="button light danger" id="deleteTrip">削除</button><button class="button light" id="dismiss">キャンセル</button><button class="button" id="save">変更を保存</button></div></dialog>
+<dialog class="dialog" id="lockDialog" aria-labelledby="lockDialogTitle">
+<h2 id="lockDialogTitle">記録をロックしますか？</h2>
+<p class="panel-text" id="lockDialogPeriod"></p>
+<p id="lockDialogText"></p>
+<p class="lock-detail" id="lockDialogWarning" hidden></p>
+<p class="panel-text">端末内の誤編集を防ぐ機能です。改ざん不能の証明ではありません。</p>
+<div class="actions"><button class="button light" id="lockCancel">キャンセル</button><button class="button" id="lockConfirm">記録をロックする</button></div>
+</dialog>
+<script>/* AIBOUX Drive core. Runs unchanged in iOS JavaScriptCore and in Node. No network. */
+(function (root) {
+  'use strict';
+  const dayMs = 86400000, jst = 32400000;
+  const categories = Object.freeze({ business:'業務', commute:'通勤', personal:'私用', pending:'未分類' });
+  const monthRE=/^(\d{4})-(0[1-9]|1[0-2])$/;
+  function dayKey(time) {
+    if (!Number.isFinite(time)) return null;
+    const d=new Date(time+jst);
+    return Number.isFinite(d.valueOf()) && d.getUTCFullYear()>=1900 && d.getUTCFullYear()<=9999 ? d.toISOString().slice(0,10) : null;
+  }
+  function shiftMonth(month, move) {
+    const m=monthRE.exec(month);
+    if(!m || !Number.isInteger(move)) return null;
+    const n=Number(m[1])*12+Number(m[2])-1+move, y=Math.floor(n/12);
+    if(y<1900||y>9999) return null;
+    return String(y).padStart(4,'0')+'-'+String(n-y*12+1).padStart(2,'0');
+  }
+  function monthBounds(month) {
+    const next=shiftMonth(month,1);
+    if(!next) return null;
+    const first=new Date(month+'-01T00:00:00+09:00').valueOf(), end=new Date(next+'-01T00:00:00+09:00').valueOf();
+    if(!Number.isFinite(first)||!Number.isFinite(end)) return null;
+    // Display Japanese calendars with Sunday at the left.
+    return {first,end,length:Math.round((end-first)/dayMs),weekday:new Date(first+jst).getUTCDay()};
+  }
+  function calendarDays(month,trips) {
+    const bounds=monthBounds(month);
+    if(!bounds||!Array.isArray(trips)) return null;
+    const {first,end,length,weekday}=bounds;
+    const zero=()=>({business:0,commute:0,personal:0,pending:0});
+    const days=Array.from({length},(_,j)=>({day:j+1,key:dayKey(first+j*dayMs),meters:0,count:0,pending:0,parts:zero()}));
+    for(const item of trips){
+      if(!item||!Number.isFinite(item.start)||item.start<first||item.start>=end||
+         !Number.isSafeInteger(item.meters)||item.meters<0||item.meters>1e9||
+         !Object.hasOwn(categories,item.category)) continue;
+      const d=days[Math.floor((item.start-first)/dayMs)];
+      d.meters+=item.meters;d.count++;d.parts[item.category]+=item.meters;if(item.category==='pending')d.pending++;
+    }
+    const weeks=[];
+    for(const d of days){
+      const index=Math.floor((d.day-1+weekday)/7)+1;
+      if(!weeks[index-1]) weeks[index-1]={index,first:d.day,last:d.day,focus:d.day,meters:0,parts:zero()};
+      const w=weeks[index-1];
+      w.last=d.day;w.meters+=d.meters;
+      if(d.count)w.focus=d.day;
+      for(const cat of Object.keys(w.parts))w.parts[cat]+=d.parts[cat];
+    }
+    const meters=days.reduce((n,d)=>n+d.meters,0);
+    return {month,weekday,days,weeks,meters};
+  }
+  function periodLabel(first,last) {
+    const a=dayKey(first),b=dayKey(last);
+    if(!a||!b||a>b) return '';
+    const JP=key=>{const d=key.split('-').map(Number);return d[0]+'年'+d[1]+'月'+d[2]+'日';};
+    return JP(a)+'〜'+JP(b);
+  }
+  // Month is the month containing the closing date. A short month clamps its closing date.
+  function closingPeriod(month, setDay=null) {
+    const current=monthBounds(month), previous=monthBounds(shiftMonth(month,-1));
+    if(!current||!previous||!(setDay===null||(Number.isInteger(setDay)&&setDay>=1&&setDay<=31))) return null;
+    const priorClose=setDay===null?previous.length:Math.min(setDay,previous.length);
+    const close=setDay===null?current.length:Math.min(setDay,current.length);
+    const first=previous.first+priorClose*dayMs, end=current.first+close*dayMs;
+    return {month,first,end,last:end-dayMs,close,clamped:setDay!==null&&setDay>current.length};
+  }
+  function lockRange(period) {
+    if (!period) return false;
+    const {first,end}=period;
+    return Number.isSafeInteger(first)&&Number.isSafeInteger(end)&&first<end&&
+      (first+jst)%dayMs===0&&(end+jst)%dayMs===0&&
+      end-first<=35*dayMs;
+  }
+  function lockKey(period) {
+    return lockRange(period)?String(period.first)+':'+String(period.end):null;
+  }
+  function currentLocks(events) {
+    const active=new Map();
+    for(const event of events){
+      const key=lockKey(event?.period);
+      if(!key) continue;
+      if(event.action==='lock')active.set(key,event.period);
+      else if(event.action==='unlock')active.delete(key);
+    }
+    return Array.from(active.values());
+  }
+  function covers(period,start) {
+    return lockRange(period)&&Number.isFinite(start)&&start>=period.first&&start<period.end;
+  }
+  function pastClose(now,closingDay=null) {
+    const key=dayKey(now);
+    if(!key)return null;
+    const month=key.slice(0,7),current=closingPeriod(month,closingDay);
+    if(!current)return null;
+    return current.end<=now?current:closingPeriod(shiftMonth(month,-1),closingDay);
+  }
+  function assessLock(period,now,trips,events,inProgress=null) {
+    const zero={count:0,pending:0};
+    if(!lockRange(period)||!Number.isFinite(now))return {...zero,status:'invalid'};
+    const active=currentLocks(events);
+    const key=lockKey(period), relevant=trips.filter(t=>t&&covers(period,t.start));
+    const info={count:relevant.length,pending:relevant.filter(t=>t.category==='pending').length};
+    if(active.some(p=>lockKey(p)===key))return {...info,status:'locked'};
+    if(period.end>now)return {...info,status:'open'};
+    if(active.some(p=>p.first<period.end&&p.end>period.first))return {...info,status:'overlap'};
+    if(covers(period,inProgress))return {...info,status:'recording'};
+    if(!relevant.length)return {...info,status:'empty'};
+    return {...info,status:'ready'};
+  }
+  function periodStem(prefix,group,first,last) {
+    const a=dayKey(first),b=dayKey(last);
+    if(!a||!b||a>b) return null;
+    return prefix+(monthRE.test(group)?'_'+group:'')+'_'+a.replaceAll('-','')+'-'+b.replaceAll('-','')+'.xlsx';
+  }
+  function closingPeriodContaining(timestamp, closingDay=null) {
+    const key=dayKey(timestamp);
+    if(!key)return null;
+    const group=key.slice(0,7),period=closingPeriod(group,closingDay);
+    if(!period)return null;
+    return timestamp<period.end ? period : closingPeriod(shiftMonth(group,1),closingDay);
+  }
+  function settlementSummary(trips, first, end, rate, rounding) {
+    // Use exactly the export's approved rows and per-trip rounding. No rate is not zero yen.
+    const summary=report(trips,first,end,rate===null?0:rate,rounding);
+    return {count:summary.rows.length,meters:summary.meters,amount:rate===null?null:summary.amount};
+  }
+  function monthReport(trips,month,rate,rounding,closingDay=null) {
+    const b=closingPeriod(month,closingDay);
+    if(!b) throw new RangeError('有効な締め月と締め日を選択してください');
+    return report(trips,b.first,b.end,rate,rounding);
+  }
+  function scheduleKey(time, mode, start, end, days) {
+    if (!Number.isFinite(time) || mode === 'off') return null;
+    if (mode === 'allDay') return 'allDay';
+    if (mode !== 'hours' || !Number.isInteger(start) || !Number.isInteger(end)
+        || start < 0 || start >= 1440 || end < 0 || end >= 1440 || start === end) return null;
+    const shifted = time+jst, day = Math.floor(shifted/dayMs), m = Math.floor((shifted-day*dayMs)/60000);
+    let anchor = day;
+    if(start < end) { if(m < start || m >= end) return null; }
+    else { if(m < end) anchor--; else if(m < start) return null; }
+    const weekDay = ((anchor+4)%7+7)%7;
+    return (days & (1<<weekDay)) ? 'hours:'+anchor : null;
+  }
+  // The live iOS collector calls this before a point can be retained.
+  // Session identity is the schedule's starting day, not the arrival day.
+  function planSample(event, state, rules) {
+    const ignore = {finish:false,start:false,accept:false,key:null};
+    const canRetain = rules.precise === true && rules.locationAuthorized === true;
+    if (!canRetain) return {...ignore,finish:!!state.key};
+    const manual = event.manual === true;
+    // Schedule settings govern automatic events only. Manual is an explicit separate session.
+    const key = manual ? 'manual' : rules.autoReady === true
+      ? scheduleKey(event.now, rules.mode, rules.start, rules.end, rules.days) : null;
+    const finish = !!state.key && state.key !== key;
+    if (!key) return {...ignore,finish};
+    const p = event.point;
+    if (!valid(p) || p.t > event.now + 4000 || p.t <= event.now - 120000)
+      return {...ignore,finish};
+    if (!manual && scheduleKey(p.t, rules.mode, rules.start, rules.end, rules.days) !== key)
+      return {...ignore,finish};
+    if (manual && p.t < (state.manualStart ?? event.now))
+      return {...ignore,finish};
+    if (!finish && state.key && p.t <= (state.lastSeen ?? 0))
+      return {...ignore,finish};
+    const start = !state.key || finish;
+    if (start && !manual && (event.automotive !== true || !Number.isFinite(p.speed) || p.speed < 2))
+      return {...ignore,finish};
+    return {finish,start,accept:true,key};
+  }
+  function yenFor(meters, rateCents, rounding='nearest') {
+    if(!Number.isSafeInteger(meters)||meters<0||meters>1e9||
+       !Number.isSafeInteger(rateCents)||rateCents<0||rateCents>10000000) throw new RangeError('単価または距離が範囲外です');
+    // integer hundredths of yen/km x meters / 100,000; no binary-float boundary errors
+    const sum = BigInt(meters)*BigInt(rateCents), den = 100000n;
+    const adjust = rounding==='up' ? den-1n : rounding==='down' ? 0n : den/2n;
+    return Number((sum+adjust)/den);
+  }
+  function parseRate(text) {
+    const m = /^(\d{1,6})(?:\.(\d{1,2}))?$/.exec(String(text).trim());
+    if(!m) return null;
+    const cents = Number(m[1])*100+Number((m[2]||'').padEnd(2,'0'));
+    return cents <= 10000000 ? cents : null;
+  }
+  function distance(a,b) {
+    const d = Math.PI/180, phi1 = a.lat*d, phi2 = b.lat*d;
+    const h = Math.sin((phi2-phi1)/2)**2+Math.cos(phi1)*Math.cos(phi2)*Math.sin((b.lon-a.lon)*d/2)**2;
+    return 2*6371008.8*Math.asin(Math.sqrt(Math.min(1,Math.max(0,h))));
+  }
+  function valid(p) {
+    return p && [p.lat,p.lon,p.t,p.acc].every(Number.isFinite) && Math.abs(p.lat)<=90&&Math.abs(p.lon)<=180&&p.acc>=0&&p.acc<=40;
+  }
+  // A bad point is never used. A plausible point after a gap can seed a new segment but cannot bridge it.
+  function segment(a,b,lastFixAt) {
+    if (!valid(b)) return {kind:'ignore',m:0};
+    if (!valid(a)) return {kind:'start',m:0};
+    const secs=(b.t-a.t)/1000;
+    if(secs<=0) return {kind:'ignore',m:0};
+    const m=distance(a,b);
+    const noise=Math.max(7,Math.min(22,(a.acc+b.acc)*0.4));
+    if(m<noise || (b.speed>=0 && b.speed<1.2 && m<Math.max(noise,35))) return {kind:'idle',m:0};
+    const prior=Number.isFinite(lastFixAt)&&lastFixAt>=a.t&&lastFixAt<b.t ? lastFixAt : a.t;
+    const sinceFix=(b.t-prior)/1000;
+    if(sinceFix>90) return {kind:'gap',m:0};
+    if(m/sinceFix>60) return {kind:'ignore',m:0};
+    return {kind:'move',m};
+  }
+  function report(trips, start, end, rate, rounding) {
+    if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start) throw new RangeError('終了日は開始日以降にしてください');
+    const eligible=trips.filter(t=>t&&t.category==='business'&&Number.isFinite(t.start)&&t.start>=start&&t.start<end&&Number.isFinite(t.end)&&t.end>=t.start&&Number.isSafeInteger(t.meters)&&t.meters>=0&&t.meters<=1e9)
+      .slice().sort((a,b)=>a.start-b.start);
+    let meters=0, amount=0;
+    const rows=eligible.map(t=>{
+      const charge=yenFor(t.meters,rate,rounding);
+      meters+=t.meters; amount+=charge;
+      return {start:t.start,end:t.end,meters:t.meters,amount:charge,car:t.car||'',purpose:t.purpose||'',limited:!!t.limited,origin:String(t.origin||'').slice(0,100),destination:String(t.destination||'').slice(0,100)};
+    });
+    return {rows,meters,amount,rate,rounding,period:periodLabel(start,end-1)};
+  }
+  function xml(s) {
+    return Array.from(String(s)).filter(c=>{
+      const i=c.codePointAt(0);
+      return i===9||i===10||i===13||(i>=32&&i<=0xd7ff)||(i>=0xe000&&i<=0xfffd)||i>=0x10000;
+    }).join('').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+  }
+  function utf8(s) {
+    const out=[];
+    for(const c of s) {
+      const i=c.codePointAt(0);
+      if(i<128) out.push(i);
+      else if(i<2048) out.push(192|(i>>6),128|(i&63));
+      else if(i<65536) out.push(224|(i>>12),128|((i>>6)&63),128|(i&63));
+      else out.push(240|(i>>18),128|((i>>12)&63),128|((i>>6)&63),128|(i&63));
+    }
+    return Uint8Array.from(out);
+  }
+  const crcTable=Uint32Array.from({length:256},(_,i)=>{for(let j=0;j<8;j++) i=(i>>>1)^((i&1)?0xedb88320:0);return i>>>0;});
+  function crc(bytes){let n=0xffffffff; for(const b of bytes)n=(n>>>8)^crcTable[(n^b)&255]; return (n^0xffffffff)>>>0;}
+  function zip(files){
+    const a=[],c=[];
+    const le=(arr,n,len)=>{for(let i=0;i<len;i++)arr.push((n>>>(i*8))&255);};
+    function parts(arr,fields){for(const [n,len] of fields)le(arr,n,len);}
+    function add(arr,bytes){for(const v of bytes)arr.push(v);}
+    let n=0;
+    for(const [name,content] of Object.entries(files)){
+      const f=utf8(name),d=utf8(content), v=crc(d), o=a.length, h=[[20,2],[2048,2],[0,2],[0,2],[33,2],[v,4],[d.length,4],[d.length,4],[f.length,2],[0,2]];
+      parts(a,[[0x04034b50,4],...h]);add(a,f);add(a,d);
+      parts(c,[[0x02014b50,4],[20,2],...h,[0,2],[0,2],[0,2],[0,4],[o,4]]);add(c,f);n++;
+    }
+    const o=a.length;add(a,c);parts(a,[[0x06054b50,4],[0,2],[0,2],[n,2],[n,2],[c.length,4],[o,4],[0,2]]);
+    return Uint8Array.from(a);
+  }
+  const header = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const sheetNS='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+  const relNS='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+  const packageRelNS='http://schemas.openxmlformats.org/package/2006/relationships';
+  const excelDate = ms => (ms+jst)/dayMs+25569;
+  function workbook(rep){
+    if(rep.rows.length===0) throw new RangeError('選択した期間に業務走行がありません');
+    if(rep.rows.length>10000) throw new RangeError('期間を分けて出力してください（1万件まで）');
+    const h=['出発日時（JST）','到着日時（JST）','走行距離（km）','単価（円/km）','精算額（円）','車両','訪問先・用件','距離の確認','出発地','到着地'];
+    const row=(n,values,styles=[])=>'<row r="'+n+'">'+values.map((v,i)=>{
+      const s=styles[i]?' s="'+styles[i]+'"':'', addr=String.fromCharCode(65+i)+n;
+      const isNum=typeof v==='number'&&Number.isFinite(v);
+      return '<c r="'+addr+'"'+s+(isNum?'><v>'+v+'</v>':' t="inlineStr"><is><t xml:space="preserve">'+xml(v)+'</t></is>')+'</c>';
+    }).join('')+'</row>';
+    const last=rep.rows.length+3;
+    const title=rep.period?'対象期間（日本時間） '+rep.period+' ｜ 出発日で集計':'対象期間：未設定';
+    const rows=row(1,[title],[1])+row(2,h,[1,1,1,1,1,1,1,1,1,1])+rep.rows.map((t,i)=>row(i+3,
+      [excelDate(t.start),excelDate(t.end),Number((t.meters/1000).toFixed(3)),rep.rate/100,t.amount,t.car,t.purpose,t.limited?'GPS欠測あり':'',t.origin,t.destination],
+      [2,2,3,4,5])).join('')+row(last,['合計','',Number((rep.meters/1000).toFixed(3)),'',rep.amount], [1,0,3,0,5]);
+    const worksheet='<worksheet xmlns="'+sheetNS+'"><dimension ref="A1:J'+last+'"/><sheetViews><sheetView workbookViewId="0"><pane ySplit="2" topLeftCell="A3" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="2" width="23" customWidth="1"/><col min="3" max="6" width="17" customWidth="1"/><col min="7" max="7" width="38" customWidth="1"/><col min="8" max="8" width="18" customWidth="1"/><col min="9" max="10" width="24" customWidth="1"/></cols><sheetData>'+rows+'</sheetData><autoFilter ref="A2:J'+(last-1)+'"/><mergeCells count="1"><mergeCell ref="A1:J1"/></mergeCells></worksheet>';
+    const xf=(fmt,font=0,fill=0)=>'<xf numFmtId="'+fmt+'" fontId="'+font+'" fillId="'+fill+'" borderId="0" xfId="0" applyNumberFormat="1"/>';
+    const styles='<styleSheet xmlns="'+sheetNS+'"><numFmts count="4"><numFmt numFmtId="164" formatCode="yyyy/mm/dd hh:mm"/><numFmt numFmtId="165" formatCode="0.000"/><numFmt numFmtId="166" formatCode="0.00"/><numFmt numFmtId="167" formatCode="#,##0"/></numFmts><fonts count="2"><font><name val="Calibri"/><sz val="11"/></font><font><b/><color rgb="FFFFFFFF"/><name val="Calibri"/><sz val="11"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF123A3C"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="6">'+xf(0)+xf(0,1,2)+xf(164)+xf(165)+xf(166)+xf(167)+'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+    return zip({
+      '[Content_Types].xml':header+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>',
+      '_rels/.rels':header+'<Relationships xmlns="'+packageRelNS+'"><Relationship Id="rId1" Type="'+relNS+'/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+      'xl/workbook.xml':header+'<workbook xmlns="'+sheetNS+'" xmlns:r="'+relNS+'"><sheets><sheet name="走行精算" sheetId="1" r:id="rId1"/></sheets></workbook>',
+      'xl/_rels/workbook.xml.rels':header+'<Relationships xmlns="'+packageRelNS+'"><Relationship Id="rId1" Type="'+relNS+'/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="'+relNS+'/styles" Target="styles.xml"/></Relationships>',
+      'xl/worksheets/sheet1.xml':header+worksheet,'xl/styles.xml':header+styles
+    });
+  }
+  function bytesBase64(bytes){
+    const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';let s='';
+    for(let i=0;i<bytes.length;i+=3){
+      const a=bytes[i], b=bytes[i+1]||0, c=bytes[i+2]||0;
+      s+=chars[a>>2]+chars[((a&3)<<4)|(b>>4)]+(i+1<bytes.length?chars[((b&15)<<2)|(c>>6)]:'=')+(i+2<bytes.length?chars[c&63]:'=');
+    }
+    return s;
+  }
+  root.DriveCore={categories,dayKey,shiftMonth,monthBounds,calendarDays,periodLabel,closingPeriod,lockKey,currentLocks,covers,pastClose,assessLock,periodStem,monthReport,closingPeriodContaining,settlementSummary,scheduleKey,planSample,yenFor,parseRate,valid,segment,report,workbook,
+    workbookBase64:(trips,start,end,rate,rounding)=>bytesBase64(workbook(report(trips,start,end,rate,rounding)))};
+  if(typeof module==='object'&&module.exports)module.exports=root.DriveCore;
+})(typeof globalThis==='object'?globalThis:this);
+</script>
+<script>
+
+const $=id=>document.getElementById(id);
+const jst=s=>new Date(s+'+09:00').valueOf();
+const cap=['home','report','settings'];
+const todayKey=()=>DriveCore.dayKey(Date.now());
+const paneNames={home:'走行',report:'精算',settings:'設定'};
+const trips=[
+ {id:1,start:jst('2026-12-14T10:00:00'),end:jst('2026-12-14T10:28:00'),meters:12550,category:'business',car:'営業車 01',origin:'見本：事務所',destination:'見本：取引先A',purpose:'見本：取引先訪問'},
+ {id:2,start:jst('2026-12-15T11:00:00'),end:jst('2026-12-15T11:36:00'),meters:15300,category:'business',car:'営業車 01',origin:'見本：事務所',destination:'見本：納品先B',purpose:'見本：納品・打合せ',limited:true},
+ {id:3,start:jst('2026-12-15T14:00:00'),end:jst('2026-12-15T14:20:00'),meters:7200,category:'pending',car:'',origin:'',destination:'',purpose:''},
+ {id:4,start:jst('2026-12-15T19:00:00'),end:jst('2026-12-15T19:30:00'),meters:19800,category:'personal',car:'私用車',origin:'見本：私用出発地',destination:'見本：私用到着地',purpose:'見本：私用'}
+];
+[[2,'commute',4500],[4,'personal',8300],[5,'pending',3000],[7,'personal',12800],[10,'commute',5200],[22,'commute',5600],
+  [23,'personal',8100],[25,'pending',3700],[29,'personal',13700],[30,'commute',4600]].forEach(([day,category,meters],i)=>{
+  const start=jst('2026-12-'+String(day).padStart(2,'0')+'T17:05:00');
+  trips.push({id:i+5,start,end:start+1200000,category,meters,origin:'',destination:'',car:'',purpose:'見本：'+DriveCore.categories[category]});
+});
+$('range').value='month';
+const initialToday=todayKey();
+let month=initialToday.slice(0,7), reportMonth=month, selected=initialToday, pendingOnly=false, editing=null;
+const demoNow=jst('2026-12-16T10:30:00');
+const lockEvents=[];
+let lockTarget=null;const offeredPeriods=new Set();
+$('lockReminder').checked=false;
+function node(tag,text,cls){const el=document.createElement(tag);if(cls)el.className=cls;if(text!=null)el.textContent=text;return el;}
+const km=m=>(m/1000).toLocaleString('ja-JP',{minimumFractionDigits:2,maximumFractionDigits:3})+' km';
+function dayText(key,year=false){const d=key.split('-').map(Number);return(year?d[0]+'年':'')+d[1]+'月'+d[2]+'日';}
+function monthText(key){const d=key.split('-').map(Number);return d[0]+'年'+d[1]+'月';}
+function clock(ms){return new Date(ms+32400000).toISOString().slice(11,16);}
+function show(id,focus=false){
+ $('pageTitle').textContent=paneNames[id];
+ for(const pane of cap){const tab=$('tab-'+pane),active=pane===id;
+   $(pane).hidden=!active;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;if(active&&focus)tab.focus();}
+ renderReport();
+}
+for(const id of cap){const tab=$('tab-'+id);
+ tab.addEventListener('click',()=>show(id));
+ tab.addEventListener('keydown',e=>{
+  let i=cap.indexOf(id);
+  if(e.key==='ArrowLeft')i=(i+2)%3;else if(e.key==='ArrowRight')i=(i+1)%3;else if(e.key==='Home')i=0;else if(e.key==='End')i=2;else return;
+  e.preventDefault();show(cap[i],true);
+ });
+}
+function chooseDay(key,focus=false,weekFocus=null){
+ month=key.slice(0,7);selected=key;pendingOnly=false;drawCalendar(focus);drawList();
+ if(weekFocus!==null)$('weekSet').querySelector('[data-week="'+weekFocus+'"]')?.focus();
+}
+function moveMonth(by){
+ const today=todayKey(),next=DriveCore.shiftMonth(month,by);
+ if(next&&DriveCore.monthBounds(next)) chooseDay(next===today.slice(0,7)?today:next+'-01');
+}
+function moveReportMonth(by){
+ const next=DriveCore.shiftMonth(reportMonth,by);
+ if(next&&DriveCore.monthBounds(next)){reportMonth=next;renderReport();}
+}
+for(const id of ['prevHome','nextHome'])$(id).addEventListener('click',()=>moveMonth(id.startsWith('prev')?-1:1));
+for(const id of ['prevReport','nextReport'])$(id).addEventListener('click',()=>moveReportMonth(id.startsWith('prev')?-1:1));
+$('goToday').addEventListener('click',()=>chooseDay(todayKey(),true));
+const rateStorageKey='aiboux-drive-preview-rate-v1';
+const introStorageKey='aiboux-drive-preview-rate-intro-v1';
+function readLocal(key){try{return localStorage.getItem(key);}catch{return null;}}
+function writeLocal(key,val){try{localStorage.setItem(key,val);}catch{}}
+const persistedRate=readLocal(rateStorageKey);
+if(DriveCore.parseRate(persistedRate)!==null)$('rate').value=persistedRate;
+let rateIntroduced=readLocal(introStorageKey)==='1';
+function dismissRateIntro(){rateIntroduced=true;writeLocal(introStorageKey,'1');}
+const yenText=value=>value.toLocaleString('ja-JP')+' 円';
+function homeSettlement(){
+ const rate=DriveCore.parseRate($('rate').value), round=$('round').value, start=jst(selected+'T00:00:00');
+ const p=DriveCore.closingPeriodContaining(start,closeChoice());
+ const day=DriveCore.settlementSummary(trips,start,start+86400000,rate,round);
+ const monthly=p?DriveCore.settlementSummary(trips,p.first,p.end,rate,round):null;
+ $('dailyCostLabel').textContent=selected===todayKey()?'今日の精算':dayText(selected)+'の精算';
+ $('dailyBusiness').textContent='業務 '+km(day.meters);
+ $('homeCostDates').textContent=p?dayText(DriveCore.dayKey(p.first))+'〜'+dayText(DriveCore.dayKey(p.last)):'締め期間なし';
+ $('monthBusiness').textContent=monthly?'業務 '+km(monthly.meters):'';
+ for(const [id,r] of [['dailyAmount',day],['monthlyAmount',monthly]]){
+   $(id).dataset.unset=String(r?.amount==null);
+   $(id).textContent=r?.amount==null?'単価未設定':yenText(r.amount);
+ }
+ $('promptRate').textContent=rate===null?'単価を設定':($('rate').value.trim()+' 円/km');
+ $('promptRate').setAttribute('aria-label',rate===null?'単価を設定':'単価を変更：'+$('rate').value.trim()+' 円/km');
+ $('rateIntro').hidden=rateIntroduced||rate!==null;
+}
+function rateDraftCheck(){
+ const v=$('rateDraft').value.trim(), valid=DriveCore.parseRate(v)!==null;
+ $('rateSave').disabled=!valid;
+ $('rateSetupHint').textContent=v&&!valid?'半角数字で小数2桁まで入力してください。':'';
+}
+$('promptRate').addEventListener('click',()=>{
+ $('rateDraft').value=$('rate').value;rateDraftCheck();$('rateSetup').showModal();$('rateDraft').focus();
+});
+$('rateDraft').addEventListener('input',rateDraftCheck);
+$('rateLater').addEventListener('click',()=>{dismissRateIntro();homeSettlement();});
+$('rateCancel').addEventListener('click',()=>$('rateSetup').close());
+$('rateSave').addEventListener('click',()=>{
+ const v=$('rateDraft').value.trim();
+ if(DriveCore.parseRate(v)===null)return;
+ $('rate').value=v;writeLocal(rateStorageKey,v);dismissRateIntro();$('rateSetup').close();renderReport();
+});
+function drawStats(c,day) {
+ const names=['business','personal','commute','pending'];
+ const d=c.days.find(x=>x.day===day);
+ $('metricLabel').textContent=dayText(selected)+'の走行距離';
+ $('metricValue').textContent=((d?.meters??0)/1000).toLocaleString('ja-JP',{minimumFractionDigits:2,maximumFractionDigits:2});
+ $('sumMonth').textContent=Number(month.split('-')[1])+'月の合計';
+ $('monthKm').textContent=km(c.meters);
+ $('weekPlot').hidden=c.meters===0;
+ const bars=$('weekSet'),axis=$('weekAxis'),legend=$('bandLegend');
+ bars.replaceChildren();axis.replaceChildren();legend.replaceChildren();
+ const peak=Math.max(1,...c.weeks.map(w=>w.meters));
+ const scale=peak>=10000?Math.ceil(peak/10000)*10000:Math.ceil(peak/2000)*2000;
+ for(const n of [scale,scale/2,0])axis.append(node('span',String(n/1000)+' km'));
+ let activePeriod='';
+ for(const w of c.weeks){
+   const selectedWeek=w.first<=day&&day<=w.last,btn=node('button',null,'week'),track=node('div',null,'track'),stack=node('div',null,'stack');
+   btn.setAttribute('aria-pressed',String(selectedWeek));
+   btn.setAttribute('aria-label',w.index+'週、'+w.first+'日〜'+w.last+'日、合計 '+km(w.meters)+'、'+names.map(k=>DriveCore.categories[k]+' '+km(w.parts[k])).join('、'));
+   stack.style.setProperty('--week-height',(100*w.meters/scale)+'%');
+   for(const k of names){ if(!w.parts[k])continue; const bar=node('span',null,'segment '+k);
+     bar.style.height=(100*w.parts[k]/w.meters)+'%';stack.append(bar);
+   }
+   track.setAttribute('aria-hidden','true');track.append(stack);btn.append(track,node('span',w.index+'週','mark'));
+   if(selectedWeek)activePeriod=w.first+'〜'+w.last+'日・週の合計 '+km(w.meters);
+   btn.addEventListener('click',()=>chooseDay(month+'-'+String(w.focus).padStart(2,'0'),false,w.index));
+   btn.dataset.week=String(w.index);
+   bars.append(btn);
+ }
+ $('weekHelp').textContent=c.meters===0?'この月はまだ走行がありません。':activePeriod;
+ $('breakdownTitle').textContent=dayText(selected)+'の内訳';
+ for(const k of names){
+  const item=node('span',null,'legend'),dot=node('span',null,'legend-dot '+k);
+  dot.setAttribute('aria-hidden','true');item.append(dot,node('span',DriveCore.categories[k]+' '+km(d?.parts?.[k]??0)));legend.append(item);
+ }
+}
+function drawCalendar(focus=false){
+ const c=DriveCore.calendarDays(month,trips), grid=$('cal'), today=todayKey();
+ drawStats(c,Number(selected.slice(-2)));homeSettlement();
+ $('homeMonth').textContent=monthText(month);
+ grid.replaceChildren();let activeButton;
+ for(const d of ['日','月','火','水','木','金','土']){
+  const label=node('span',d,'weekday');label.setAttribute('aria-hidden','true');grid.append(label);
+ }
+ for(let k=0;k<c.weekday;k++){const cell=node('span');cell.setAttribute('aria-hidden','true');grid.append(cell);}
+ for(const d of c.days){
+  const el=node('button',null,'day');const active=d.key===selected;
+  el.setAttribute('aria-pressed',String(active));
+  if(d.key===today)el.setAttribute('aria-current','date');
+  el.setAttribute('aria-label',dayText(d.key,true)+(d.count?'、'+d.count+'件、'+km(d.meters):'、走行なし'));
+  el.tabIndex=active?0:-1;el.dataset.has=String(d.count>0);
+  const caption=node('span',d.key===today?'今日':'','day-caption');
+  caption.setAttribute('aria-hidden','true');
+  el.append(node('span',String(d.day),'daynum'),caption);
+  el.addEventListener('click',()=>chooseDay(d.key,true));
+  el.addEventListener('keydown',evt=>{
+   const offsets={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7};
+   if(!(evt.key in offsets))return;
+   const next=DriveCore.dayKey(jst(d.key+'T00:00:00')+offsets[evt.key]*86400000);
+   if(next){evt.preventDefault();chooseDay(next,true);}
+  });
+  if(active)activeButton=el;grid.append(el);
+ }
+ const d=c.days.find(v=>v.key===selected);
+ $('dayLabel').textContent=(selected===today?'今日・':'')+dayText(selected);
+ $('dayCount').textContent='全 '+(d?.count??0)+' 件・出発日で集計';
+ $('dayKm').textContent=km(d?.meters??0);
+ if(focus)activeButton?.focus();
+}
+function tripEndpoint(label,name,address){
+ const place=(name||'').trim(),line=(address||'').trim(),text=place||line||'地点名未設定';
+ const row=node('span',null,'endpoint');
+ row.append(node('span',label,'endpoint-label'),node('span',text,'endpoint-place'));
+ if(line&&line!==text)row.append(node('span',line,'endpoint-address'));
+ return row;
+}
+let routeExitFocus=null;
+function restoreRouteFocus(tripId){
+ const row=$("list").querySelector?.("[data-trip-row=\""+tripId+"\"]");
+ (row||$("pending")).focus({preventScroll:true});
+}
+function drawList(focusTripId=null){
+ let focusAfterRender=null;
+ const daily=trips.filter(t=>DriveCore.dayKey(t.start)===selected);
+ $('pending').setAttribute('aria-pressed',String(pendingOnly));
+ $('pending').textContent=pendingOnly?'すべて表示':'未分類 '+daily.filter(t=>t.category==='pending').length+'件';
+ const visible=daily.filter(t=>!pendingOnly||t.category==='pending').slice().sort((a,b)=>b.start-a.start);
+ $('list').replaceChildren();
+ if(!visible.length)$('list').append(node('p',pendingOnly?'この日に未分類の走行はありません':'この日の走行はありません','empty'));
+ for(const t of visible){
+  const button=node('button',null,'row'),info=node('div',null,'info');
+  const endpoints=node('span',null,'route endpoints');
+  endpoints.append(tripEndpoint('出発',t.origin,t.originAddress),tripEndpoint('到着',t.destination,t.destinationAddress));
+  info.append(node('strong',clock(t.start)+'〜'+clock(t.end)),t.limited?node('span','GPS欠測あり'):node('span',t.purpose||''));
+  const locked=lockOf(t);
+  const routeLabel=[(t.origin||t.originAddress||'地点名未設定'),(t.destination||t.destinationAddress||'地点名未設定')].join('から');
+  button.setAttribute('aria-label',DriveCore.categories[t.category]+'、'+clock(t.start)+'〜'+clock(t.end)+'、'+routeLabel+'、'+km(t.meters)+(locked?'、ロック中':''));
+  if(locked)info.append(node('span','ロック中'));
+  button.className='row trip-row';
+  button.dataset.tripRow=String(t.id);
+  button.append(endpoints,node('span',DriveCore.categories[t.category],'key '+t.category),info,node('span',km(t.meters),'km'),node('span','›','chev'));
+  button.addEventListener('click',()=>edit(t));$('list').append(button);
+  if(t.id===focusTripId)focusAfterRender=button;
+ }
+ if(focusTripId!==null)(focusAfterRender||$('pending')).focus({preventScroll:true});
+}
+function edit(t){
+ routeExitFocus=null;editing=t;$('detailDate').textContent=dayText(DriveCore.dayKey(t.start))+' '+clock(t.start)+'〜'+clock(t.end)+'　'+km(t.meters);
+ $('detailCategory').value=t.category;$('detailPurpose').value=t.purpose;$('detailCar').value=t.car;
+ $('detailOrigin').value=t.origin;$('detailDestination').value=t.destination;
+ $('detailOriginAddress').value=t.originAddress||'';$('detailDestinationAddress').value=t.destinationAddress||'';
+ const locked=!!lockOf(t);
+ $('detailLock').hidden=!locked;
+ for(const id of ['detailCategory','detailCar','detailPurpose','detailOrigin','detailOriginAddress','detailDestination','detailDestinationAddress','deleteTrip','save'])$(id).disabled=locked;
+ $('editor').showModal();
+}
+$('pending').addEventListener('click',()=>{pendingOnly=!pendingOnly;drawList();});
+$('dismiss').addEventListener('click',()=>{$('editor').close();editing=null;});
+$('editor').addEventListener('close',()=>{
+ // A close event can arrive after the same dialog has already been reopened.
+ if($('editor').open)return;
+ editing=null;
+ const restore=routeExitFocus;routeExitFocus=null;
+ if(restore!==null && document.activeElement!==$('pending'))restoreRouteFocus(restore);
+});
+$('save').addEventListener('click',()=>{
+ if(!editing||lockOf(editing))return;
+ editing.category=$('detailCategory').value;editing.purpose=$('detailPurpose').value;editing.car=$('detailCar').value;
+ editing.origin=$('detailOrigin').value.trim().slice(0,100);
+ editing.destination=$('detailDestination').value.trim().slice(0,100);
+ editing.originAddress=$('detailOriginAddress').value.trim().slice(0,150);
+ editing.destinationAddress=$('detailDestinationAddress').value.trim().slice(0,150);
+ const savedId=editing.id;routeExitFocus=savedId;
+ $('editor').close();drawCalendar();drawList(savedId);renderReport();
+});
+
+$('deleteTrip').addEventListener('click',()=>{
+ if(!editing||lockOf(editing)||!window.confirm('このサンプル走行を削除しますか？'))return;
+ const i=trips.findIndex(x=>x.id===editing.id);
+ if(i>=0)trips.splice(i,1);
+ const removedId=editing.id;routeExitFocus=removedId;
+ $('editor').close();drawCalendar();drawList(removedId);renderReport();
+});
+function lockOf(row){return DriveCore.currentLocks(lockEvents).find(p=>DriveCore.covers(p,row.start));}
+function closeChoice(){return Number($('closeDay').value)||null;}
+function evaluateLock(p){return DriveCore.assessLock(p,demoNow,trips,lockEvents);}
+function showLock(p,action){
+ const state=evaluateLock(p);
+ if(action==='lock'&&state.status!=='ready'||action==='unlock'&&state.status!=='locked')return;
+ lockTarget={period:p,action};const unlocking=action==='unlock';
+ $('lockDialogTitle').textContent=unlocking?'ロックを解除しますか？':'記録をロックしますか？';
+ $('lockDialogPeriod').textContent=DriveCore.periodLabel(p.first,p.last)+'・全 '+state.count+' 件';
+ $('lockDialogText').textContent=unlocking?'この期間を編集できるようにします。解除は履歴に残ります。保存済みのExcelは変わりません。':
+  'この期間の走行の編集・削除を止めます。閲覧とExcel出力は引き続きできます。';
+ $('lockDialogWarning').hidden=unlocking||!state.pending;
+ $('lockDialogWarning').textContent='未分類 '+state.pending+' 件はExcelに入りません。必要なら先に分類してください。';
+ $('lockConfirm').textContent=unlocking?'ロックを解除する':'記録をロックする';
+ $('lockDialog').showModal();
+}
+$('lockCancel').addEventListener('click',()=>{$('lockDialog').close();lockTarget=null;});
+$('lockDialog').addEventListener('close',()=>{if(!$('lockDialog').open)lockTarget=null;});
+$('lockConfirm').addEventListener('click',()=>{
+ if(!lockTarget)return;
+ const {period,action}=lockTarget,state=evaluateLock(period);
+ if(action==='lock'&&state.status!=='ready'||action==='unlock'&&state.status!=='locked')return;
+ lockEvents.push({period,action,at:demoNow+lockEvents.length*1000});
+ $('lockDialog').close();lockTarget=null;
+ drawCalendar();drawList();renderReport();drawLockHistory();
+});
+$('lockToggle').addEventListener('click',()=>{
+ const p=DriveCore.closingPeriod(reportMonth,closeChoice());
+ if(p)showLock(p,evaluateLock(p).status==='locked'?'unlock':'lock');
+});
+$('lockReminder').addEventListener('change',()=>{
+ $('simulateOpen').hidden=!$('lockReminder').checked;
+ $('reminderResult').textContent='';
+});
+$('simulateOpen').addEventListener('click',()=>{
+ if(!$('lockReminder').checked)return;
+ const p=DriveCore.pastClose(demoNow,closeChoice()),key=DriveCore.lockKey(p);
+ if(!key||evaluateLock(p).status!=='ready'){
+  $('reminderResult').textContent='案内できる新しい締め済みの期間がありません。見本で試す場合は締め日を15日にしてください。';
+  return;
+ }
+ if(offeredPeriods.has(key)){
+  $('reminderResult').textContent='この期間の案内は表示済みです。必要なら精算画面からロックできます。';
+  return;
+ }
+ offeredPeriods.add(key);showLock(p,'lock');
+});
+function drawLockHistory(){
+ const el=$('lockHistory');el.replaceChildren();el.hidden=lockEvents.length===0;
+ for(const ev of lockEvents.slice().reverse()){
+  const item=node('p',(ev.action==='lock'?'ロック':'解除')+'：'+DriveCore.periodLabel(ev.period.first,ev.period.last),'panel-text');
+  el.append(item);
+  if(ev.action==='lock'&&evaluateLock(ev.period).status==='locked'){
+   const b=node('button','この期間のロックを解除','button light lock-button');
+   b.addEventListener('click',()=>showLock(ev.period,'unlock'));el.append(b);
+  }
+ }
+}
+function reportLock(p,monthly){
+ $('lockCard').hidden=!monthly;
+ if(!monthly)return;
+ const state=evaluateLock(p),labels={
+  ready:state.pending?'未分類 '+state.pending+' 件があります。確認後にロックできます。':'締め済みの期間です。必要なら誤編集防止のためロックできます。',
+  locked:'ロック済み。閲覧とExcel出力は引き続きできます。',
+  open:'締め日が終わるとロックできます。',
+  empty:'ロックする走行がありません。',
+  overlap:'一部が別の期間ですでにロックされています。設定の履歴をご確認ください。',
+  recording:'対象期間の記録が終了した後にロックできます。',
+  invalid:'ロックできない期間です。'
+ };
+ $('lockState').textContent=labels[state.status]||labels.invalid;
+ $('lockToggle').hidden=!(state.status==='ready'||state.status==='locked');
+ $('lockToggle').textContent=state.status==='locked'?'ロックを解除':'この期間をロック';
+}
+
+for(const [i,name] of ['日','月','火','水','木','金','土'].entries()){
+ const label=node('label'),el=node('input');el.type='checkbox';el.checked=i>0&&i<6;el.dataset.day=String(i);
+ label.append(el,document.createTextNode(name));$('days').append(label);
+ el.addEventListener('change',modeStatus);
+}
+function modeStatus(){
+ const mode=$('mode').value;$('window').hidden=mode!=='hours';
+ let mask=0;for(const c of $('days').querySelectorAll('input'))if(c.checked)mask|=1<<Number(c.dataset.day);
+ const minutes=id=>{const [a,b]=$(id).value.split(':').map(Number);return a*60+b;};
+ const start=minutes('start'),end=minutes('end');
+ const on=DriveCore.scheduleKey(jst('2026-12-14T10:00:00'),mode,start,end,mask)!=null;
+ const bad=mode==='hours'&&(!Number.isFinite(start)||!Number.isFinite(end)||start===end||mask===0);
+ $('modeInfo').textContent=bad?'別々の開始・終了時刻と曜日を選択してください。':mode==='hours'?'サンプルの月曜10:00は '+(on?'記録対象です。':'記録対象外です。'):'';
+ $('modeHeading').textContent=mode==='off'?'自動記録はオフ':mode==='hours'?'勤務時間のみ':'時間制限なし';
+ $('modeSub').textContent=mode==='hours'&&!bad?$('start').value+' 〜 '+$('end').value+'／日本時間':'試作では実際の位置を取得しません。';
+}
+for(const id of ['mode','start','end'])$(id).addEventListener('change',modeStatus);
+const contentType='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+function renderReport(){
+ homeSettlement();
+ const monthly=$('range').value!=='custom', rate=DriveCore.parseRate($('rate').value), close=Number($('closeDay').value)||null;
+ const b=DriveCore.closingPeriod(reportMonth,close);
+ reportLock(b,monthly);
+ const first=monthly?b?.first:jst($('from').value+'T00:00:00'),last=monthly?b?.last:jst($('to').value+'T00:00:00');
+ $('closingNote').textContent=monthly?(close===null?'月末締め':close+'日締め'+(b?.clamped?'（今月は月末の'+b.close+'日）':'')):'';
+ $('reportMonthControls').hidden=!monthly;$('reportCustom').hidden=monthly;
+ $('reportMonth').textContent=monthText(reportMonth);
+ $('export').disabled=true;$('share').disabled=true;$('reportNotice').textContent='';
+ $('rate-msg').classList.toggle('danger',rate===null&&$('rate').value.trim()!=='');
+ $('rate-msg').textContent=rate===null?($('rate').value.trim()===''?'1kmあたりの単価を入力してください。':'単価は半角数字・小数2桁までです。'):'出力時の単価で1走行ずつ計算し、合計します。';
+ const valid=DriveCore.periodLabel(first,last)!=='';
+ $('reportDates').textContent=valid?DriveCore.periodLabel(first,last)+'・出発日で集計':'出発日を日本時間で集計します。';
+ if(rate===null||!valid){
+  $('count').textContent='—';$('meters').textContent='';$('amount').textContent='—';
+  $('reportNotice').textContent=rate===null?'設定で有効な単価を入力してください。':'対象期間を見直してください。';return null;
+ }
+ const r=DriveCore.report(trips,first,last+86400000,rate,$('round').value);
+ $('count').textContent='業務 '+r.rows.length+'件';$('meters').textContent=km(r.meters);
+ $('amount').textContent=r.amount.toLocaleString('ja-JP')+' 円';$('export').disabled=!r.rows.length;$('share').disabled=!r.rows.length;
+ if(!r.rows.length)$('reportNotice').textContent='この期間に業務走行はありません。';
+ return {r,name:DriveCore.periodStem('Aiboux_Drive',monthly?reportMonth:'',first,last)};
+}
+for(const id of ['from','to','round'])$(id).addEventListener('input',renderReport);
+$('rate').addEventListener('input',()=>{
+ const value=$('rate').value.trim();
+ if(value===''||DriveCore.parseRate(value)!==null)writeLocal(rateStorageKey,value);
+ renderReport();
+});
+$('range').addEventListener('change',renderReport);
+$('closeDay').addEventListener('change',renderReport);
+function download(blob,name){
+ const url=URL.createObjectURL(blob),a=node('a');
+ a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),5000);
+}
+$('export').addEventListener('click',()=>{
+ const out=renderReport();if(!out||out.r.rows.length===0)return;
+ download(new Blob([DriveCore.workbook(out.r)],{type:contentType}),out.name);
+ $('reportNotice').textContent='業務 '+out.r.rows.length+'件を含むExcelを作成しました。';
+});
+$('share').addEventListener('click',async()=>{
+ const out=renderReport();if(!out||out.r.rows.length===0)return;
+ const file=new File([DriveCore.workbook(out.r)],out.name,{type:contentType});
+ try {
+  if(typeof navigator.share==='function'&&navigator.canShare?.({files:[file]})){
+   await navigator.share({files:[file],title:'AIBOUX Drive 走行精算'});
+   $('reportNotice').textContent='共有画面にExcelを渡しました。メールの送信は共有先で操作します。';
+   return;
+  }
+ } catch(e){if(e?.name==='AbortError'){ $('reportNotice').textContent='共有をキャンセルしました。';return; }}
+ download(file,out.name);
+ $('reportNotice').textContent='Excelを保存しました。メールを作成し、このファイルを添付してください。';
+});
+$('appearance').value='system';
+$('appearance').addEventListener('change',()=>{
+  const value=$('appearance').value;
+  if(value==='system')document.documentElement.removeAttribute('data-appearance');
+  else document.documentElement.setAttribute('data-appearance',value);
+});
+drawCalendar();drawList();modeStatus();renderReport();drawLockHistory();
+</script></body></html>

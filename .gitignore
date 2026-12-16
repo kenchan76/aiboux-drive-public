@@ -1,0 +1,16 @@
+.DS_Store
+*.xcuserstate
+xcuserdata/
+DerivedData/
+.build/
+*.ipa
+*.xcarchive/
+.env*
+*.mobileprovision
+drive-v1.json
+
+artifacts/
+*.p12
+*.p8
+*.pem
+*.key

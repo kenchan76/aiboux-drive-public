@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx xmlns="http://www.topografix.com/GPX/1/1" version="1.1" creator="AIBOUX Drive offline fixture">
+ <wpt lat="43.30000" lon="140.10000"><name>synthetic start</name><time>2026-12-14T01:00:00Z</time></wpt>
+ <wpt lat="43.30100" lon="140.10000"><name>synthetic mid</name><time>2026-12-14T01:00:10Z</time></wpt>
+ <wpt lat="43.30200" lon="140.10000"><name>synthetic end</name><time>2026-12-14T01:00:20Z</time></wpt>
+</gpx>

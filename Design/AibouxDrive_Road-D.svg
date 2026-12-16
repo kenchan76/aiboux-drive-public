@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 1024 1024" width="1024" height="1024">
+<title>AIBOUX Drive — road D icon</title>
+<desc>The letter D is drawn as a single curving road, with a start node and a directional end.</desc>
+<defs>
+ <linearGradient id="ground" x1="80" y1="64" x2="935" y2="995" gradientUnits="userSpaceOnUse">
+  <stop stop-color="#101d9e"/><stop offset=".49" stop-color="#0751cc"/><stop offset="1" stop-color="#152565"/>
+ </linearGradient>
+ <radialGradient id="sky" cx="835" cy="55" r="800" gradientUnits="userSpaceOnUse" gradientTransform="matrix(1.1 0 0 .73 -85 0)">
+  <stop stop-color="#4fd9fa" stop-opacity=".76"/><stop offset=".53" stop-color="#268afa" stop-opacity=".36"/><stop offset="1" stop-color="#268afa" stop-opacity="0"/>
+ </radialGradient>
+ <linearGradient id="roadLight" x1="340" y1="270" x2="710" y2="765" gradientUnits="userSpaceOnUse">
+  <stop stop-color="#fff"/><stop offset=".56" stop-color="#effbff"/><stop offset="1" stop-color="#b8dcff"/>
+ </linearGradient>
+ <linearGradient id="endpoint" x1="290" y1="678" x2="480" y2="752" gradientUnits="userSpaceOnUse">
+  <stop stop-color="#95f0ff"/><stop offset="1" stop-color="#60ceff"/>
+ </linearGradient>
+</defs>
+<path fill="url(#ground)" d="M0 0h1024v1024H0z"/><path fill="url(#sky)" d="M0 0h1024v1024H0z"/>
+<path id="road-d" d="M304 713V335q0-55 55-55h150c128 0 232 99 232 224S638 728 509 728h-61" fill="none" stroke="url(#roadLight)" stroke-width="105" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M304 655V336q0-55 55-55h150c128 0 232 99 232 224S638 728 509 728h-16" fill="none" stroke="#1c58ae" stroke-opacity=".64" stroke-width="9" stroke-dasharray="19 22" stroke-linecap="round"/>
+<circle cx="304" cy="713" r="34" fill="url(#endpoint)" stroke="#184c9c" stroke-width="7"/>
+<circle cx="304" cy="713" r="11" fill="#184c9c"/>
+<path d="M424 728l52-31-10 31 10 31z" fill="#1a4a9e" stroke="#1a4a9e" stroke-width="6" stroke-linejoin="round"/>
+</svg>
